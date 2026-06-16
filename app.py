@@ -28,54 +28,43 @@ task = st.selectbox(
 
 if st.button("Generate"):
 
-    prompt = f"""
-    Topic: {topic}
-
-    Task: {task}
-
-    Generate student-friendly content.
-    """
-
-    try:
-        response = model.generate_content(prompt)
-        st.write(response.text)
-
-    except Exception:
-
-        if task == "Explain Concept":
-            st.write(f"""
+    if task == "Explain Concept":
+        st.markdown(f"""
 # Understanding {topic}
 
 {topic} is an important concept in computer science and engineering.
 
-Key Points:
+## Key Points
 - Fundamental concept
 - Widely used in industry
-- Helps improve problem solving skills
+- Helps improve problem-solving skills
 
-Applications:
+## Applications
 - Software Development
 - Artificial Intelligence
 - Data Processing
 """)
 
-        elif task == "Generate Notes":
-            st.write(f"""
+    elif task == "Generate Notes":
+        st.markdown(f"""
 # Notes on {topic}
 
 ## Definition
-Brief explanation of {topic}
+{topic} is an important academic and technical concept.
 
 ## Advantages
 - Easy to understand
 - Useful in practical applications
+- Commonly used in industry
 
 ## Summary
-{topic} is an important subject for students.
+{topic} plays a significant role in modern computing and technology.
 """)
 
-        elif task == "Generate Quiz":
-            st.write(f"""
+    elif task == "Generate Quiz":
+        st.markdown(f"""
+### Quiz on {topic}
+
 1. What is {topic}?
 
 2. Explain the importance of {topic}.
@@ -85,17 +74,16 @@ Brief explanation of {topic}
 4. Mention two advantages of {topic}.
 """)
 
-        elif task == "Generate Flashcards":
-            st.write(f"""
-Flashcard 1
-Q: What is {topic}?
-A: A key academic concept.
+    elif task == "Generate Flashcards":
+        st.markdown(f"""
+### Flashcards
 
-Flashcard 2
-Q: Why is {topic} important?
-A: It has multiple real-world applications.
+**Q:** What is {topic}?  
+**A:** An important academic concept.
 
-Flashcard 3
-Q: Where is {topic} used?
-A: Industry and education.
+**Q:** Why is {topic} important?  
+**A:** It has multiple real-world applications.
+
+**Q:** Where is {topic} used?  
+**A:** Industry, education, and research.
 """)
